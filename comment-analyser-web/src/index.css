@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #6c63ff;
+  --color-brand-dark: #5e55ef;
+}
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #111827;
+  background: #ffffff;
+}
+
+.hero-grid {
+  background-image:
+    radial-gradient(rgba(108, 99, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(108, 99, 255, 0.06), rgba(255, 255, 255, 0));
+  background-size: 18px 18px, auto;
+  background-position: 0 0, 0 0;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comment Analyser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">💬</span>
+        <span>Comment Analyser</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-outline" id="loginBtn">Login</button>
+        <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Data Analytics College Project</p>
+          <h1>Understand What People Are Saying — Instantly</h1>
+          <p class="subheadline">
+            Analyse comments for sentiment, keywords, and trends using NLP
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="getStartedBtn">Get Started</button>
+            <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="dashboard-card">
+            <h3>Live Comment Snapshot</h3>
+            <p class="comment-text">"Great features and easy to use!"</p>
+            <div class="chip-row">
+              <span class="chip chip-positive">Positive 82%</span>
+              <span class="chip chip-neutral">Neutral 12%</span>
+              <span class="chip chip-negative">Negative 6%</span>
+            </div>
+            <div class="mini-bars">
+              <div class="bar"><span style="width: 82%"></span></div>
+              <div class="bar"><span style="width: 58%"></span></div>
+              <div class="bar"><span style="width: 35%"></span></div>
+            </div>
+            <p class="trend">Top keywords: <strong>features, easy, support</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-row">
+        <div class="stat">92% Accuracy</div>
+        <div class="stat">10,000+ Comments Analysed</div>
+        <div class="stat">3 sec Processing Time</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>What It Does</h2>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon">😊</div>
+            <h3>Sentiment Analysis</h3>
+            <p>Classify comments as Positive, Negative, or Neutral.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔎</div>
+            <h3>Keyword Extraction</h3>
+            <p>Find the most frequent and relevant words in comments.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🗂️</div>
+            <h3>Topic Categorisation</h3>
+            <p>Group comments into meaningful themes for analysis.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📈</div>
+            <h3>Trend Visualisation</h3>
+            <p>See sentiment trends over time with easy charts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted" id="how-it-works">
+      <div class="container">
+        <h2>How It Works</h2>
+        <div class="timeline">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Upload Your Dataset</h3>
+            <p>Use a CSV file or paste comments directly.</p>
+          </div>
+          <div class="line"></div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Run the Analysis</h3>
+            <p>The NLP pipeline processes your text data.</p>
+          </div>
+          <div class="line"></div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Explore Insights</h3>
+            <p>Review charts, word clouds, and summaries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2>Built With</h2>
+        <div class="badge-wrap">
+          <span class="badge">Python</span>
+          <span class="badge">NLTK</span>
+          <span class="badge">VADER</span>
+          <span class="badge">Pandas</span>
+          <span class="badge">Scikit-learn</span>
+          <span class="badge">Matplotlib</span>
+          <span class="badge">Seaborn</span>
+          <span class="badge">WordCloud</span>
+          <span class="badge">Streamlit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-placeholder hidden" id="dashboardSection">
+      <div class="container dashboard-box">
+        <h2>Welcome to Comment Analyser Dashboard</h2>
+        <p>You are logged in. This is a placeholder dashboard view.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <p>Comment Analyser — Data Analytics Project</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <p>Department of Computer Science | 2025-26</p>
+    </div>
+    <div class="footer-bottom">Built for academic purposes only</div>
+  </footer>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="loginModal">&times;</button>
+      <h3>Login</h3>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" />
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" />
+        <a href="#" class="muted-link">Forgot Password?</a>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary full">Login</button>
+      </form>
+      <p class="switch-text">
+        Don't have an account?
+        <button class="link-btn" id="switchToSignup">Sign Up</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="signupModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="signupModal">&times;</button>
+      <h3>Sign Up</h3>
+      <form id="signupForm" novalidate>
+        <label for="signupName">Full Name</label>
+        <input id="signupName" type="text" placeholder="Your full name" />
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" placeholder="you@example.com" />
+        <label for="signupPassword">Password</label>
+        <input id="signupPassword" type="password" placeholder="Create password" />
+        <label for="signupConfirmPassword">Confirm Password</label>
+        <input id="signupConfirmPassword" type="password" placeholder="Confirm password" />
+        <p class="form-error" id="signupError"></p>
+        <p class="form-success" id="signupSuccess"></p>
+        <button type="submit" class="btn btn-primary full">Sign Up</button>
+      </form>
+      <p class="switch-text">
+        Already have an account?
+        <button class="link-btn" id="switchToLogin">Login</button>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
