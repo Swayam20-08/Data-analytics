@@ -11,206 +11,179 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">
+      <div class="logo">
         <span class="logo-icon">💬</span>
         <span>Comment Analyser</span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it Works</a>
-        <a href="#about">About</a>
-      </nav>
-
+      </div>
       <div class="nav-actions" id="navActions">
-        <button class="btn btn-outline" id="loginBtn">Login</button>
-        <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+        <!-- populated by JS -->
       </div>
     </div>
   </header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Data Analytics College Project</p>
-          <h1>Understand What People Are Saying — Instantly</h1>
-          <p class="subheadline">
-            Analyse comments for sentiment, keywords, and trends using NLP
-          </p>
-          <div class="hero-cta">
-            <button class="btn btn-primary" id="getStartedBtn">Get Started</button>
-            <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
-          </div>
-        </div>
-
-        <div class="hero-preview">
-          <div class="dashboard-card">
-            <h3>Live Comment Snapshot</h3>
-            <p class="comment-text">"Great features and easy to use!"</p>
-            <div class="chip-row">
-              <span class="chip chip-positive">Positive 82%</span>
-              <span class="chip chip-neutral">Neutral 12%</span>
-              <span class="chip chip-negative">Negative 6%</span>
+  <main>
+    <!-- Authentication Section (First Page) -->
+    <section id="authSection" class="auth-section">
+      <div class="auth-split-layout">
+        <div class="auth-image">
+          <div class="auth-image-content">
+            <h2>Unlock Powerful Insights</h2>
+            <p>Analyse thousands of social media comments instantly to discover sentiment trends, key metrics, and actionable data.</p>
+            <div class="auth-stats">
+              <span>★ 92% Accuracy</span>
+              <span>★ Real-time Visualisation</span>
             </div>
-            <div class="mini-bars">
-              <div class="bar"><span style="width: 82%"></span></div>
-              <div class="bar"><span style="width: 58%"></span></div>
-              <div class="bar"><span style="width: 35%"></span></div>
+          </div>
+        </div>
+        <div class="auth-forms">
+          <!-- Login Form Container -->
+          <div id="loginContainer" class="auth-form-container active">
+            <div class="auth-header">
+              <h3>Welcome Back</h3>
+              <p>Log in to access your dashboard</p>
             </div>
-            <p class="trend">Top keywords: <strong>features, easy, support</strong></p>
+            <form id="loginForm" novalidate>
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" placeholder="you@example.com" />
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" placeholder="Enter password" />
+              <a href="#" class="muted-link">Forgot Password?</a>
+              <p class="form-error" id="loginError"></p>
+              <button type="submit" class="btn btn-primary full btn-large">Login</button>
+            </form>
+            <p class="switch-text">
+              Don't have an account?
+              <button class="link-btn" type="button" id="switchToSignup">Sign Up</button>
+            </p>
+          </div>
+          
+          <!-- Signup Form Container -->
+          <div id="signupContainer" class="auth-form-container hidden">
+            <div class="auth-header">
+              <h3>Create an Account</h3>
+              <p>Sign up to start analysing</p>
+            </div>
+            <form id="signupForm" novalidate>
+              <label for="signupName">Full Name</label>
+              <input id="signupName" type="text" placeholder="Your full name" />
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" type="email" placeholder="you@example.com" />
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" type="password" placeholder="Create password" />
+              <label for="signupConfirmPassword">Confirm Password</label>
+              <input id="signupConfirmPassword" type="password" placeholder="Confirm password" />
+              <p class="form-error" id="signupError"></p>
+              <p class="form-success" id="signupSuccess"></p>
+              <button type="submit" class="btn btn-primary full btn-large">Sign Up</button>
+            </form>
+            <p class="switch-text">
+              Already have an account?
+              <button class="link-btn" type="button" id="switchToLogin">Login</button>
+            </p>
           </div>
         </div>
       </div>
-
-      <div class="container stats-row">
-        <div class="stat">92% Accuracy</div>
-        <div class="stat">10,000+ Comments Analysed</div>
-        <div class="stat">3 sec Processing Time</div>
-      </div>
     </section>
 
-    <section class="section" id="features">
+    <!-- Dashboard Section -->
+    <section class="section dashboard-section hidden" id="dashboardSection">
       <div class="container">
-        <h2>What It Does</h2>
-        <div class="feature-grid">
-          <article class="card">
-            <div class="card-icon">😊</div>
-            <h3>Sentiment Analysis</h3>
-            <p>Classify comments as Positive, Negative, or Neutral.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🔎</div>
-            <h3>Keyword Extraction</h3>
-            <p>Find the most frequent and relevant words in comments.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🗂️</div>
-            <h3>Topic Categorisation</h3>
-            <p>Group comments into meaningful themes for analysis.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">📈</div>
-            <h3>Trend Visualisation</h3>
-            <p>See sentiment trends over time with easy charts.</p>
-          </article>
+        <div class="dashboard-header">
+          <h2>Analysis Dashboard</h2>
+          <p>Analyse single comments or upload a dataset for bulk processing.</p>
         </div>
-      </div>
-    </section>
+        
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="single-comment">Single Comment</button>
+          <button class="tab-btn" data-tab="dataset-upload">Dataset Upload</button>
+        </div>
 
-    <section class="section muted" id="how-it-works">
-      <div class="container">
-        <h2>How It Works</h2>
-        <div class="timeline">
-          <div class="step">
-            <span class="step-num">1</span>
-            <h3>Upload Your Dataset</h3>
-            <p>Use a CSV file or paste comments directly.</p>
-          </div>
-          <div class="line"></div>
-          <div class="step">
-            <span class="step-num">2</span>
-            <h3>Run the Analysis</h3>
-            <p>The NLP pipeline processes your text data.</p>
-          </div>
-          <div class="line"></div>
-          <div class="step">
-            <span class="step-num">3</span>
-            <h3>Explore Insights</h3>
-            <p>Review charts, word clouds, and summaries.</p>
+        <!-- Single Comment Tab -->
+        <div class="tab-content active" id="single-comment">
+          <div class="dashboard-card main-card">
+            <h3>Analyse a Comment</h3>
+            <textarea id="commentInput" placeholder="Paste a social media comment here..." rows="4"></textarea>
+            <button class="btn btn-primary" id="analyzeBtn">Analyse Sentiment</button>
+            
+            <div id="singleResult" class="result-area hidden">
+              <h4>Analysis Result</h4>
+              <div class="result-box">
+                <div class="sentiment-score">
+                  <span id="sentimentLabel" class="chip"></span>
+                  <span id="confidenceScore" class="confidence"></span>
+                </div>
+                <div class="mini-bars">
+                  <div class="bar-label">Positive <span id="posScore"></span></div>
+                  <div class="bar"><span id="posBar" style="width: 0%"></span></div>
+                  <div class="bar-label">Neutral <span id="neuScore"></span></div>
+                  <div class="bar"><span id="neuBar" style="width: 0%"></span></div>
+                  <div class="bar-label">Negative <span id="negScore"></span></div>
+                  <div class="bar"><span id="negBar" style="width: 0%"></span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="about">
-      <div class="container">
-        <h2>Built With</h2>
-        <div class="badge-wrap">
-          <span class="badge">Python</span>
-          <span class="badge">NLTK</span>
-          <span class="badge">VADER</span>
-          <span class="badge">Pandas</span>
-          <span class="badge">Scikit-learn</span>
-          <span class="badge">Matplotlib</span>
-          <span class="badge">Seaborn</span>
-          <span class="badge">WordCloud</span>
-          <span class="badge">Streamlit</span>
+        <!-- Dataset Upload Tab -->
+        <div class="tab-content" id="dataset-upload">
+          <div class="dashboard-card main-card">
+            <h3>Upload Dataset</h3>
+            <p class="muted-text">Upload a CSV file containing comments to analyse them in bulk.</p>
+            <div class="file-drop-area" id="fileDropArea">
+              <span class="drop-icon">📂</span>
+              <span class="drop-msg">Drag & drop your CSV here or <strong>browse</strong></span>
+              <input type="file" id="csvFileInput" accept=".csv" />
+            </div>
+            <button class="btn btn-primary" id="analyzeDatasetBtn" disabled>Process Dataset</button>
+            
+            <div id="datasetResult" class="result-area hidden">
+              <h4>Dataset Overview</h4>
+              <div class="stats-row dataset-stats" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat">
+                  <span class="stat-value" id="totalComments">0</span>
+                  <span class="stat-label">Total Comments</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value positive-text" id="totalPositive">0</span>
+                  <span class="stat-label">Positive</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value neutral-text" id="totalNeutral">0</span>
+                  <span class="stat-label">Neutral</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value negative-text" id="totalNegative">0</span>
+                  <span class="stat-label">Negative</span>
+                </div>
+              </div>
+              <div class="chart-container" style="position: relative; height:300px; width:100%; display: flex; justify-content: center; align-items: center; margin-top: 30px;">
+                 <canvas id="sentimentChart"></canvas>
+              </div>
+              <div style="text-align:center; margin-top: 25px;">
+                 <p class="trend" style="font-size: 1.1rem;">Overall Sentiment Trend: <strong id="datasetTrend">Positive</strong></p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section dashboard-placeholder hidden" id="dashboardSection">
-      <div class="container dashboard-box">
-        <h2>Welcome to Comment Analyser Dashboard</h2>
-        <p>You are logged in. This is a placeholder dashboard view.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-top">
+    <div class="container footer-top" style="grid-template-columns: 1fr; text-align: center;">
       <p>Comment Analyser — Data Analytics Project</p>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
+      <div class="footer-links" style="justify-content: center;">
+        <span>Department of Computer Science | 2025-26</span>
       </div>
-      <p>Department of Computer Science | 2025-26</p>
     </div>
     <div class="footer-bottom">Built for academic purposes only</div>
   </footer>
-
-  <div class="modal hidden" id="loginModal">
-    <div class="modal-card">
-      <button class="modal-close" data-close="loginModal">&times;</button>
-      <h3>Login</h3>
-      <form id="loginForm" novalidate>
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" type="email" placeholder="you@example.com" />
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" placeholder="Enter password" />
-        <a href="#" class="muted-link">Forgot Password?</a>
-        <p class="form-error" id="loginError"></p>
-        <button type="submit" class="btn btn-primary full">Login</button>
-      </form>
-      <p class="switch-text">
-        Don't have an account?
-        <button class="link-btn" id="switchToSignup">Sign Up</button>
-      </p>
-    </div>
-  </div>
-
-  <div class="modal hidden" id="signupModal">
-    <div class="modal-card">
-      <button class="modal-close" data-close="signupModal">&times;</button>
-      <h3>Sign Up</h3>
-      <form id="signupForm" novalidate>
-        <label for="signupName">Full Name</label>
-        <input id="signupName" type="text" placeholder="Your full name" />
-        <label for="signupEmail">Email</label>
-        <input id="signupEmail" type="email" placeholder="you@example.com" />
-        <label for="signupPassword">Password</label>
-        <input id="signupPassword" type="password" placeholder="Create password" />
-        <label for="signupConfirmPassword">Confirm Password</label>
-        <input id="signupConfirmPassword" type="password" placeholder="Confirm password" />
-        <p class="form-error" id="signupError"></p>
-        <p class="form-success" id="signupSuccess"></p>
-        <button type="submit" class="btn btn-primary full">Sign Up</button>
-      </form>
-      <p class="switch-text">
-        Already have an account?
-        <button class="link-btn" id="switchToLogin">Login</button>
-      </p>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
